@@ -151,13 +151,13 @@ if(client){
 }
 /* Relay 2: free public Nostr relays on the standard secure port, using ephemeral
    events (kind 23333) that relays do not store — so there is no history. */
-const RELAYS=["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net","wss://relay.snort.social","wss://relay.nostr.band"];
+const RELAYS=["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net","wss://relay.snort.social","wss://nostr.mom","wss://relay.mostr.pub","wss://relay.0xchat.com","wss://nostr.oxtr.dev","wss://offchain.pub","wss://relay.nostr.band"];
 let pool=null, secretKey=null;
 try{
  if(typeof NostrTools!=="undefined"){
   pool=new NostrTools.SimplePool();
   secretKey=NostrTools.generateSecretKey();
-  pool.subscribeMany(RELAYS,[{kinds:[23333],"#t":[ROOM],since:Math.floor(joinedAt/1000)-5}],{
+  pool.subscribe(RELAYS,{kinds:[23333],"#t":[ROOM],since:Math.floor(joinedAt/1000)-5},{
    onevent(ev){nostrLive=true;refreshStatus();let m;try{m=JSON.parse(ev.content);}catch(e){return;}handle(m.kind,m);},
    oneose(){nostrLive=true;refreshStatus();announce();}
   });
@@ -167,7 +167,7 @@ function pubNostr(obj){
  if(!pool||!secretKey)return;
  try{
   const ev=NostrTools.finalizeEvent({kind:23333,created_at:Math.floor(Date.now()/1000),tags:[["t",ROOM]],content:JSON.stringify(obj)},secretKey);
-  pool.publish(RELAYS,ev).forEach(p=>p.catch(()=>{}));
+  const results=pool.publish(RELAYS,ev);results.forEach(p=>p.catch(()=>{}));   if(obj.kind==="chat")Promise.allSettled(results).then(r=>{if(r.every(x=>x.status==="rejected")&&!mqttLive)sys("⚠️ The relays could not deliver that message — please try again in a moment.");});
  }catch(e){}
 }
 function pub(kind,obj){
@@ -189,7 +189,7 @@ $("form").addEventListener("submit",e=>{
  if(!text&&!pendingPic)return;
  if(!mqttLive&&!nostrLive){sys("⚠️ Not connected yet — wait for the green Live dot, then try again.");return;}
  if(Date.now()-lastSent<600)return;lastSent=Date.now();
- pub("chat",{id:uid+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),uid,name:displayName(),country:$("country").value,colour:myColour,text:text.slice(0,1000),img:pendingPic||undefined,ts:Date.now()});
+ const mid=uid+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);pub("chat",{id:mid,uid,name:displayName(),country:$("country").value,colour:myColour,text:text.slice(0,1000),img:pendingPic||undefined,ts:Date.now()});setTimeout(()=>{if(!seen.has(mid))sys("⚠️ Your message may not have been delivered — check your connection and try again.");},12000);
  $("text").value="";$("text").style.height="auto";clearPic();$("text").focus();
 });
 $("text").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit();}});

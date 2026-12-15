@@ -58,7 +58,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
 <span class="pill hideS">🇨🇦 Toronto <span id="caTime">—</span></span>
 <span class="pill hideS">🇮🇳 India <span id="inTime">—</span></span>
 <button class="ghost" id="share" type="button">🔗 Share</button>
-<button class="ghost" id="clear" type="button">🧹 Clear my screen</button>
+<button class="ghost" id="moonPic" type="button">🌕 Send a moon picture</button><button class="ghost" id="clear" type="button">🧹 Clear my screen</button>
 </div></div></header>
 <main id="scroll"><div class="wrap"><div id="msgs" aria-live="polite"></div><div id="typing"></div></div></main>
 <footer><div class="wrap">
@@ -220,7 +220,7 @@ function preparePic(file){
  im.onerror=()=>sys("⚠️ Could not read that picture.");
  im.src=url;
 }
-$("clear").onclick=()=>{$("msgs").innerHTML="";sys("🧹 Your screen is clear. (Other people still see their own screens.)");};
+$("moonPic").onclick=()=>{const c=document.createElement("canvas");c.width=c.height=900;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,0,900);g.addColorStop(0,"#070b1d");g.addColorStop(1,"#1b2a52");x.fillStyle=g;x.fillRect(0,0,900,900);for(let i=0;i<260;i++){x.fillStyle="rgba(255,255,255,"+(0.35+Math.random()*0.65)+")";x.beginPath();x.arc(Math.random()*900,Math.random()*900,Math.random()*2.2+0.4,0,7);x.fill();}const m=x.createRadialGradient(360,330,60,450,450,330);m.addColorStop(0,"#fff8dc");m.addColorStop(0.75,"#f2e3b3");m.addColorStop(1,"#cbb37a");x.fillStyle=m;x.shadowColor="#ffe9a8";x.shadowBlur=90;x.beginPath();x.arc(450,450,320,0,7);x.fill();x.shadowBlur=0;[[350,380,52],[540,300,38],[500,560,64],[330,570,34],[610,470,28],[430,430,24]].forEach(([cx,cy,r])=>{x.fillStyle="rgba(160,135,85,0.35)";x.beginPath();x.arc(cx,cy,r,0,7);x.fill();});x.fillStyle="#fff";x.font="bold 44px system-ui";x.textAlign="center";x.fillText("🌙 Moonlight Chat",450,845);pendingPic=c.toDataURL("image/jpeg",0.85);$("previewImg").src=pendingPic;$("preview").style.display="flex";if(!$("text").value)$("text").value="🌕 A moon for you, from "+$("country").value+"!";$("text").focus();};$("clear").onclick=()=>{$("msgs").innerHTML="";sys("🧹 Your screen is clear. (Other people still see their own screens.)");};
 $("share").onclick=async()=>{const data={title:"Moonlight Chat 🌙",text:"Join Moonlight Chat — Canada 🇨🇦 · India 🇮🇳, instant, no sign-up, no history:",url:location.href};
  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);sys("🔗 Link copied — send it to a friend in Canada or India!");}}catch(e){}};
 window.addEventListener("beforeunload",()=>{try{if(client)client.end(true);}catch(e){}try{if(pool)pool.close(RELAYS);}catch(e){}});

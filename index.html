@@ -81,16 +81,17 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
 </div></footer>
 <dialog id="lightbox"><img id="lightImg" alt="Enlarged picture"></dialog>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://unpkg.com/nostr-tools@2.17.0/lib/nostr.bundle.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const BASE="moonlight-chat-ca-in-7f3a/v1";
-const BROKER="wss://broker.emqx.io:8084/mqtt";
+const BASE="moonlight-chat-ca-in-7f3a/v1", ROOM="moonlight-chat-ca-in-7f3a";
+const joinedAt=Date.now();
 const uid=Math.random().toString(36).slice(2)+Date.now().toString(36);
 const colours=["#ffe9a8","#ffb3c7","#a8e6cf","#a8c8ff","#ffd3a8","#d3a8ff","#a8fff0"];
 const myColour=colours[Math.floor(Math.random()*colours.length)];
-const seen=new Set(), peers=new Map();
-let pendingPic="", lastSent=0, typingTimer=0;
+const seen=new Set(), peers=new Map(), pending=new Map();
+let pendingPic="", lastSent=0, typingTimer=0, mqttLive=false, nostrLive=false;
 try{$("name").value=localStorage.getItem("moonlight-name")||"";$("country").value=localStorage.getItem("moonlight-country")||"🇨🇦 Canada";}catch(e){}
 if(!$("name").value)$("name").placeholder="Guest-"+uid.slice(0,4)+" (tap to add your name)";
 const displayName=()=>($("name").value.trim()||("Guest-"+uid.slice(0,4))).slice(0,24);
@@ -117,35 +118,83 @@ function render(m){
  scrollDown();
 }
 $("lightbox").onclick=()=> $("lightbox").close();
-const client=mqtt.connect(BROKER,{clientId:"moonlight-"+uid,clean:true,connectTimeout:12000,reconnectPeriod:3000,keepalive:30});
-function pub(kind,obj){if(client.connected)client.publish(BASE+"/"+kind,JSON.stringify(obj),{qos:0,retain:false});}
+function maybeComplete(id){
+ const p=pending.get(id);if(!p||!p.msg)return;
+ if(p.parts.filter(Boolean).length>=p.total){p.msg.img=p.parts.join("");pending.delete(id);render(p.msg);}
+}
+function handle(kind,m){
+ if(!m||typeof m!=="object")return;
+ if(m.ts&&m.ts<joinedAt-15000)return;
+ if(kind==="chat"){
+  if(m.imgParts&&!m.img&&!seen.has(m.id)){
+   const p=pending.get(m.id)||{msg:null,parts:[],total:m.imgParts};
+   p.msg=m;p.total=m.imgParts;pending.set(m.id,p);maybeComplete(m.id);
+   setTimeout(()=>{const q=pending.get(m.id);if(q&&q.msg){pending.delete(m.id);if(q.msg.text)render(q.msg);else sys("📷 A picture could not be delivered in full — please ask them to send it again.");}},25000);
+  }else render(m);
+ }
+ else if(kind==="imgchunk"&&m.id&&m.part>=0&&m.total>0&&m.total<12&&typeof m.data==="string"&&m.data.length<40000){
+  const p=pending.get(m.id)||{msg:null,parts:[],total:m.total};
+  p.parts[m.part]=m.data;p.total=m.total;pending.set(m.id,p);maybeComplete(m.id);
+ }
+ else if(kind==="presence"&&m.uid){const isNew=!peers.has(m.uid)&&m.uid!==uid;peers.set(m.uid,Date.now());if(isNew)sys("✨ "+(m.country||"")+" "+(m.name||"Someone")+" joined the moonlight");updateOnline();}
+ else if(kind==="typing"&&m.uid!==uid){$("typing").textContent="✍️ "+(m.name||"Someone")+" is typing…";clearTimeout(typingTimer);typingTimer=setTimeout(()=> $("typing").textContent="",2600);}
+}
+function refreshStatus(){const live=mqttLive||nostrLive;$("status").textContent=live?"Live":"Connecting…";$("dot").className="dot "+(live?"on":"");$("send").disabled=!live;}
+/* Relay 1: free public MQTT broker, non-retained fire-and-forget messages. */
+let client=null;
+try{if(typeof mqtt!=="undefined")client=mqtt.connect("wss://broker.emqx.io:8084/mqtt",{clientId:"moonlight-"+uid,clean:true,connectTimeout:12000,reconnectPeriod:5000,keepalive:30});}catch(e){}
+if(client){
+ client.on("connect",()=>{mqttLive=true;refreshStatus();client.subscribe(BASE+"/#",{qos:0});announce();});
+ client.on("offline",()=>{mqttLive=false;refreshStatus();});
+ client.on("error",()=>{mqttLive=false;refreshStatus();});
+ client.on("message",(topic,payload)=>{let m;try{m=JSON.parse(payload.toString());}catch(e){return;}handle(topic.split("/").pop(),m);});
+}
+/* Relay 2: free public Nostr relays on the standard secure port, using ephemeral
+   events (kind 23333) that relays do not store — so there is no history. */
+const RELAYS=["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net","wss://relay.snort.social","wss://relay.nostr.band"];
+let pool=null, secretKey=null;
+try{
+ if(typeof NostrTools!=="undefined"){
+  pool=new NostrTools.SimplePool();
+  secretKey=NostrTools.generateSecretKey();
+  pool.subscribeMany(RELAYS,[{kinds:[23333],"#t":[ROOM],since:Math.floor(joinedAt/1000)-5}],{
+   onevent(ev){nostrLive=true;refreshStatus();let m;try{m=JSON.parse(ev.content);}catch(e){return;}handle(m.kind,m);},
+   oneose(){nostrLive=true;refreshStatus();announce();}
+  });
+ }
+}catch(e){}
+function pubNostr(obj){
+ if(!pool||!secretKey)return;
+ try{
+  const ev=NostrTools.finalizeEvent({kind:23333,created_at:Math.floor(Date.now()/1000),tags:[["t",ROOM]],content:JSON.stringify(obj)},secretKey);
+  pool.publish(RELAYS,ev).forEach(p=>p.catch(()=>{}));
+ }catch(e){}
+}
+function pub(kind,obj){
+ if(client&&client.connected)client.publish(BASE+"/"+kind,JSON.stringify(obj),{qos:0,retain:false});
+ if(kind==="chat"&&obj.img&&obj.img.length>40000){
+  const chunks=[];for(let i=0;i<obj.img.length;i+=32000)chunks.push(obj.img.slice(i,i+32000));
+  const head=Object.assign({},obj,{kind:"chat",img:undefined,imgParts:chunks.length});
+  pubNostr(head);
+  chunks.forEach((data,i)=>setTimeout(()=>pubNostr({kind:"imgchunk",id:obj.id,uid,part:i,total:chunks.length,data,ts:Date.now()}),180*(i+1)));
+ }else pubNostr(Object.assign({kind},obj));
+}
 function announce(){pub("presence",{uid,name:displayName(),country:$("country").value,ts:Date.now()});}
-function setStatus(t,cls){$("status").textContent=t;$("dot").className="dot "+cls;$("send").disabled=cls!=="on";}
-client.on("connect",()=>{setStatus("Live","on");client.subscribe(BASE+"/#",{qos:0});announce();});
-client.on("reconnect",()=>setStatus("Reconnecting…",""));
-client.on("offline",()=>setStatus("Offline","off"));
-client.on("error",()=>setStatus("Connection trouble","off"));
-client.on("message",(topic,payload)=>{
- let m;try{m=JSON.parse(payload.toString());}catch(e){return;}
- if(topic.endsWith("/chat"))render(m);
- else if(topic.endsWith("/presence")&&m.uid){const isNew=!peers.has(m.uid)&&m.uid!==uid;peers.set(m.uid,Date.now());if(isNew)sys("✨ "+(m.country||"")+" "+(m.name||"Someone")+" joined the moonlight");updateOnline();}
- else if(topic.endsWith("/typing")&&m.uid!==uid){$("typing").textContent="✍️ "+(m.name||"Someone")+" is typing…";clearTimeout(typingTimer);typingTimer=setTimeout(()=> $("typing").textContent="",2600);}
-});
-function updateOnline(){const now=Date.now();for(const[k,v]of peers)if(now-v>45000)peers.delete(k);peers.set(uid,now);const n=peers.size;$("online").textContent=n+(n===1?" here now (just you — share the link!)":" here now");}
-setInterval(()=>{announce();updateOnline();},15000);updateOnline();
+function updateOnline(){const now=Date.now();for(const[k,v]of peers)if(now-v>70000)peers.delete(k);peers.set(uid,now);const n=peers.size;$("online").textContent=n+(n===1?" here now (just you — share the link!)":" here now");}
+setInterval(()=>{announce();updateOnline();},25000);updateOnline();refreshStatus();
 sys("🌙 Welcome to Moonlight Chat! Say hello to Canada 🇨🇦 and India 🇮🇳. Nothing here is saved — when you leave or refresh, it is gone.");
 $("form").addEventListener("submit",e=>{
  e.preventDefault();
  const text=$("text").value.trim();
  if(!text&&!pendingPic)return;
- if(!client.connected){sys("⚠️ Not connected yet — wait for the green Live dot, then try again.");return;}
+ if(!mqttLive&&!nostrLive){sys("⚠️ Not connected yet — wait for the green Live dot, then try again.");return;}
  if(Date.now()-lastSent<600)return;lastSent=Date.now();
  pub("chat",{id:uid+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),uid,name:displayName(),country:$("country").value,colour:myColour,text:text.slice(0,1000),img:pendingPic||undefined,ts:Date.now()});
  $("text").value="";$("text").style.height="auto";clearPic();$("text").focus();
 });
 $("text").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit();}});
 let lastTyping=0;
-$("text").addEventListener("input",()=>{$("text").style.height="auto";$("text").style.height=Math.min($("text").scrollHeight,130)+"px";if(Date.now()-lastTyping>2500){lastTyping=Date.now();pub("typing",{uid,name:displayName()});}});
+$("text").addEventListener("input",()=>{$("text").style.height="auto";$("text").style.height=Math.min($("text").scrollHeight,130)+"px";if(Date.now()-lastTyping>4000){lastTyping=Date.now();pub("typing",{uid,name:displayName(),ts:Date.now()});}});
 function clearPic(){pendingPic="";$("preview").style.display="none";$("file").value="";}
 $("removePic").onclick=clearPic;
 $("picBtn").onclick=()=> $("file").click();
@@ -174,7 +223,7 @@ function preparePic(file){
 $("clear").onclick=()=>{$("msgs").innerHTML="";sys("🧹 Your screen is clear. (Other people still see their own screens.)");};
 $("share").onclick=async()=>{const data={title:"Moonlight Chat 🌙",text:"Join Moonlight Chat — Canada 🇨🇦 · India 🇮🇳, instant, no sign-up, no history:",url:location.href};
  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);sys("🔗 Link copied — send it to a friend in Canada or India!");}}catch(e){}};
-window.addEventListener("beforeunload",()=>{try{client.end(true);}catch(e){}});
+window.addEventListener("beforeunload",()=>{try{if(client)client.end(true);}catch(e){}try{if(pool)pool.close(RELAYS);}catch(e){}});
 </script>
 </body>
 </html>

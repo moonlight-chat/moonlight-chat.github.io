@@ -1,6 +1,6 @@
 # 🌙 Moonlight Chat
 
-**Live chat: https://sxndhu604.github.io/moonlight-chat/**
+**Live chat: https://moonlight-chat.github.io/**
 
 A public chat room for **Canada 🇨🇦 and India 🇮🇳** — instant, free, no sign-up, no history. Pictures welcome.
 

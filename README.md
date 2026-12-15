@@ -24,5 +24,5 @@ This is a **public** room: anyone with the link can read and join. Never share p
 ## Hosting (free)
 
 - The page is a single `index.html`, hosted free on **GitHub Pages** from the `main` branch.
-- Live delivery uses a free public MQTT relay over secure WebSockets (`broker.emqx.io`), with non-retained, fire-and-forget messages — so there is no chat database and no history to keep.
+- Live delivery uses free public relays over secure WebSockets — ephemeral Nostr events (kind 23333, which relays do not store) plus a non-retained MQTT relay (`broker.emqx.io`) — so there is no chat database and no history to keep. Whichever relay a visitor's network allows carries the chat; duplicates are ignored.
 - Pictures are shrunk on the sender's device before sending, to keep them fast on mobile data in both countries.

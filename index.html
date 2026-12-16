@@ -9,9 +9,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="moonlight-build" content="20261216-1045">
+<meta name="moonlight-build" content="20261216-1046">
 <script>/* Cache-bust: if a newer build is live, reload once to it (fixes old version on phone) */
-(function(){try{var B="20261216-1045";if(sessionStorage.getItem("ml-bust")===B)return;
+(function(){try{var B="20261216-1046";if(sessionStorage.getItem("ml-bust")===B)return;
 fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/moonlight-build" content="([^"]+)"/);if(m&&m[1]!==B){sessionStorage.setItem("ml-bust",m[1]);
 location.replace(location.pathname+"?v="+m[1]);}}).catch(function(){});}catch(e){}})();</script>
@@ -149,12 +149,12 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
   </select>
   <label for="gpass">Room password</label>
   <div class="pwrow">
-   <input class="field" id="gpass" type="password" minlength="4" maxlength="64" autocomplete="current-password" placeholder="Set it, or enter the same one she/he gave you" required>
+   <input class="field" id="gpass" type="password" maxlength="64" autocomplete="current-password" placeholder="Any length — set it, or enter the same one she/he gave you" required>
    <button class="eye" id="eye" type="button" aria-label="Show or hide password">👁️</button>
   </div>
   <div class="err" id="gateErr"></div>
   <button id="enter" type="submit">Enter chat ➤</button>
-  <p class="hint">🔒 The password is never sent anywhere and never put in the link. It creates your private room and encrypts every message on your device. Wrong password = a different, empty room. No sign-up · no history · refresh clears everything.<br><b>New dashboard · v20261216-1045</b></p>
+  <p class="hint">🔒 The password is never sent anywhere and never put in the link. It creates your private room and encrypts every message on your device. Wrong password = a different, empty room. No sign-up · no history · refresh clears everything.<br><b>New dashboard · v20261216-1046 · password any length</b></p>
  </form>
 </section>
 
@@ -281,7 +281,7 @@ async function unseal(s){
 $("gateForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const pass=$("gpass").value;
- if(pass.length<4){showErr("Password must be at least 4 characters. Use a longer one only you two know.");return;}
+ if(!pass.length){showErr("Enter a password — any length is fine.");return;}
  $("enter").disabled=true;$("enter").textContent="Opening your room…";
  try{
   myName=($("gname").value.trim()||("Guest-"+uid.slice(0,4))).slice(0,24);

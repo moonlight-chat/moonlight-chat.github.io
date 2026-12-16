@@ -6,6 +6,15 @@
 <title>Moonlight Chat — Private Room</title>
 <meta name="description" content="Moonlight Chat private password room. Canada and India. Instant, free, no sign-up, no history.">
 <meta name="theme-color" content="#7b7ce8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="moonlight-build" content="20261216-1045">
+<script>/* Cache-bust: if a newer build is live, reload once to it (fixes old version on phone) */
+(function(){try{var B="20261216-1045";if(sessionStorage.getItem("ml-bust")===B)return;
+fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+var m=t.match(/moonlight-build" content="([^"]+)"/);if(m&&m[1]!==B){sessionStorage.setItem("ml-bust",m[1]);
+location.replace(location.pathname+"?v="+m[1]);}}).catch(function(){});}catch(e){}})();</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
 <style>
 *{box-sizing:border-box}html,body{height:100%}
@@ -61,10 +70,22 @@ label{display:block;font-size:12px;font-weight:800;letter-spacing:.07em;text-tra
 .bigbtn{border:0;border-radius:17px;padding:15px 16px;text-align:left;font-weight:800;font-size:15px;color:#37345c;background:#eceaff}
 .bigbtn small{display:block;font-weight:600;color:#7a76a3;margin-top:3px;font-size:12.5px}
 .bigbtn.pink{background:#ffeaf4}.bigbtn:hover{filter:brightness(.985)}
-#songSel{width:100%;background:#f6f6fc;color:#23213a;border:1px solid #e3e1f5;border-radius:14px;padding:12px;font-size:14.5px}
 #dedicateBtn{width:100%;border:0;border-radius:999px;padding:13px;background:#7b7ce8;color:#fff;font-weight:800;box-shadow:0 10px 22px #7b7ce855}
+#songPanel{display:none;position:absolute;left:12px;right:12px;bottom:92px;z-index:8;background:#fff;border:1px solid #e6e3f7;border-radius:20px;box-shadow:0 24px 60px #37336a33;padding:16px;max-height:58dvh;overflow-y:auto}
+#songPanel.open{display:block}
+#songPanel h3{margin:0 0 3px;font-size:16px}#songPanel .note2{margin:0 0 11px;color:#8a86ad;font-size:12.5px;line-height:1.5}
+.songSearchRow{display:flex;gap:8px}.songSearchRow input{flex:1;min-width:0;background:#f6f6fc;border:1px solid #e3e1f5;border-radius:13px;padding:11px 12px;font-size:15px;outline:none}
+.songSearchRow button{border:0;border-radius:13px;padding:0 15px;background:#7b7ce8;color:#fff;font-weight:800}
+#songResults{display:grid;gap:7px;margin-top:11px}
+.songRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f8f8fd;border:1px solid #eeecfa;border-radius:14px;padding:9px 11px;color:#23213a}
+.songRow:hover{background:#eceaff}.songRow.sel{background:#eceaff;border-color:#7b7ce8;box-shadow:0 0 0 2px #7b7ce833}
+.songRow img{width:44px;height:44px;border-radius:9px;object-fit:cover;flex:0 0 auto}
+.songRow .st{flex:1;min-width:0}.songRow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.songRow span{font-size:12px;color:#8a86ad}
+.songLinks{display:flex;gap:8px;margin-top:10px}.songLinks a{flex:1;text-align:center;text-decoration:none;background:#f6f6fc;border:1px solid #e6e3f7;border-radius:999px;padding:9px;font-size:13px;font-weight:800;color:#37345c}
+#songStatus{font-size:12.5px;color:#8a86ad;margin-top:9px;line-height:1.5}
+#dedicateBtn{margin-top:11px}#dedicateBtn:disabled{opacity:.45;cursor:not-allowed}
 /* Chat right */
-.chatcol{display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff;border-left:1px solid #eeecfa}
+.chatcol{display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff;border-left:1px solid #eeecfa;position:relative}
 .chathead{padding:20px 18px 12px;border-bottom:1px solid #f0eefb;display:flex;align-items:center;gap:10px}
 .chathead b{font-size:18px}.chathead span{display:block;color:#8a86ad;font-size:12px;margin-top:2px}
 #peopleBtn{display:none}
@@ -80,7 +101,6 @@ label{display:block;font-size:12px;font-weight:800;letter-spacing:.07em;text-tra
 footer{border-top:1px solid #f0eefb;background:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #preview{display:none;align-items:center;gap:10px;margin-bottom:9px;background:#f8f8fd;border:1px dashed #d9d5f5;border-radius:14px;padding:8px}
 #preview img{width:56px;height:56px;object-fit:cover;border-radius:10px}#preview span{flex:1;font-size:13px;color:#37345c}
-.emojis{display:flex;gap:2px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}.emojis button{background:none;border:0;font-size:20px;padding:3px 5px;border-radius:9px}.emojis button:hover{background:#eceaff}
 .composer{display:flex;gap:8px;align-items:flex-end}
 #text{flex:1;resize:none;max-height:120px;background:#f6f6fc;color:#23213a;border:1px solid #e6e3f7;border-radius:16px;padding:12px 13px;font-size:16px;outline:none;line-height:1.4}
 #text:focus{border-color:#7b7ce8}#text::placeholder{color:#a09cc0}
@@ -107,6 +127,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
  #peopleBtn{display:inline-flex}
  .chatcol{border-left:0;border-top:1px solid #eeecfa;min-height:0}.chathead{padding:12px 14px 8px}
  .msg{max-width:90%}
+ .iconbtn{width:42px;height:42px;font-size:18px}#send{padding:0 14px}.composer{gap:6px}
 }
 @media(max-width:520px){.grid{grid-template-columns:1fr}.heroClocks{display:none}}
 </style>
@@ -133,7 +154,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
   </div>
   <div class="err" id="gateErr"></div>
   <button id="enter" type="submit">Enter chat ➤</button>
-  <p class="hint">🔒 The password is never sent anywhere and never put in the link. It creates your private room and encrypts every message on your device. Wrong password = a different, empty room. No sign-up · no history · refresh clears everything.</p>
+  <p class="hint">🔒 The password is never sent anywhere and never put in the link. It creates your private room and encrypts every message on your device. Wrong password = a different, empty room. No sign-up · no history · refresh clears everything.<br><b>New dashboard · v20261216-1045</b></p>
  </form>
 </section>
 
@@ -145,7 +166,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
   <button class="nav active" type="button">⌂&nbsp; Homepage</button>
   <button class="nav" type="button" onclick="document.getElementById('text').focus()">💬&nbsp; Chat</button>
   <button class="nav" type="button" onclick="document.getElementById('praiseBtn').click()">💌&nbsp; Daily praise</button>
-  <button class="nav" type="button" onclick="document.getElementById('songSel').focus()">🎵&nbsp; Song for Her</button>
+  <button class="nav" type="button" onclick="toggleSongPanel(true)">🎵&nbsp; Song for Her</button>
   <button class="nav" type="button" onclick="document.getElementById('hugBtn').click()">🤗&nbsp; Send a hug</button>
   <button class="nav" type="button" onclick="document.getElementById('picBtn').click()">📷&nbsp; Picture</button>
   <div class="sidefoot">
@@ -176,22 +197,11 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
    </div>
   </div>
 
-  <div class="grid">
+  <div class="grid" style="grid-template-columns:1fr">
    <div class="panel" id="peoplePanel">
     <h3>Here now · <span id="online">1</span></h3>
     <p class="note2">Real people in this password room, live. When someone leaves, they disappear.</p>
     <div id="peopleList"></div>
-   </div>
-   <div class="panel">
-    <h3>Make her smile 💖</h3>
-    <p class="note2">Praise, a hug, or today's song — sent straight into your chat.</p>
-    <div class="actionGrid">
-     <button class="bigbtn pink" type="button" id="praiseBtn">💌 Daily praise<small>A new praise card for her, every day</small></button>
-     <button class="bigbtn" type="button" id="hugBtn">🤗 Send a hug<small>A warm hug with floating hearts</small></button>
-     <label for="songSel" style="margin:2px 0 0">🎵 Song for Her — Song of the Day</label>
-     <select id="songSel" aria-label="Choose a song for her"></select>
-     <button type="button" id="dedicateBtn">🎵 Send Song for Her</button>
-    </div>
    </div>
   </div>
  </section>
@@ -202,11 +212,22 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
    <div><b>Chat</b><span>Live · encrypted · no history</span></div>
   </div>
   <div id="scroll"><div id="msgs" aria-live="polite"></div><div id="typing"></div></div>
+  <div id="songPanel" aria-label="Choose a song for her">
+   <h3>🎵 Song for Her — Song of the Day</h3>
+   <p class="note2">Search any song in the world, tap it to select, then send it to her.</p>
+   <div class="songSearchRow"><input id="songSearch" type="search" placeholder="Search song or artist worldwide…" aria-label="Search any song worldwide"><button type="button" id="songSearchBtn">Search</button></div>
+   <div id="songResults"></div>
+   <div id="songStatus">Popular love songs loading…</div>
+   <div class="songLinks"><a id="spotifySearch" href="https://open.spotify.com/search" target="_blank" rel="noopener">Spotify</a><a id="youtubeSearch" href="https://www.youtube.com/results" target="_blank" rel="noopener">YouTube</a></div>
+   <button type="button" id="dedicateBtn" disabled>🎵 Send Song for Her</button>
+  </div>
   <footer>
    <div id="preview"><img id="previewImg" alt="Picture ready to send"><span>Picture ready — add a caption if you like, then press Send.</span><button class="ghost" id="removePic" type="button">Remove</button></div>
-   <div class="emojis" id="emojis" aria-label="Quick emoji"></div>
    <form class="composer" id="form">
     <button class="iconbtn" id="picBtn" type="button" title="Send a picture" aria-label="Send a picture">📷</button>
+    <button class="iconbtn" id="praiseBtn" type="button" title="Daily praise" aria-label="Daily praise">💌</button>
+    <button class="iconbtn" id="hugBtn" type="button" title="Send a hug" aria-label="Send a hug">🤗</button>
+    <button class="iconbtn" id="songBtn" type="button" title="Song for Her" aria-label="Song for Her">🎵</button>
     <input id="file" type="file" accept="image/*" aria-label="Choose a picture to send" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
     <textarea id="text" rows="1" maxlength="1000" placeholder="Write message…" aria-label="Message"></textarea>
     <button class="iconbtn" id="send" type="submit" disabled>Send ➤</button>
@@ -278,7 +299,6 @@ function clock(){const f=tz=>new Intl.DateTimeFormat("en-CA",{hour:"numeric",min
  $("caTime").textContent=f("America/Toronto");$("inTime").textContent=f("Asia/Kolkata");
  $("caTime2").textContent=f("America/Toronto");$("inTime2").textContent=f("Asia/Kolkata");}
 clock();setInterval(clock,20000);
-"😀 😂 🥰 🙏 👍 ❤️ 🌙 ☕ 🍁 🪔 🎉 😴 🤔 👀 🔥".split(" ").forEach(em=>{const b=document.createElement("button");b.type="button";b.textContent=em;b.onclick=()=>{$("text").value+=em;$("text").focus();};$("emojis").appendChild(b);});
 
 function sys(t){const d=document.createElement("div");d.className="sys";d.textContent=t;$("msgs").appendChild(d);scrollDown();}
 function scrollDown(){$("scroll").scrollTop=$("scroll").scrollHeight;}
@@ -291,7 +311,7 @@ function render(m){
  when.textContent=new Intl.DateTimeFormat("en-CA",{hour:"numeric",minute:"2-digit"}).format(new Date(m.ts||Date.now()));
  who.appendChild(when);box.appendChild(who);
  if(m.special==="praise"){const c=document.createElement("div");c.className="praiseCard";c.innerHTML='<div class="big">💌✨</div><div class="pt"></div><div>— with love, every single day 🌙</div>';c.querySelector(".pt").textContent=m.text||"";box.appendChild(c);}
- else if(m.special==="song"){const c=document.createElement("div");c.className="songCard";const t=document.createElement("div");t.innerHTML="🎵 <b>Song of the Day — for Her</b> 💖<br>";const sn=document.createElement("div");sn.style.cssText="font-size:19px;font-weight:800;margin:6px 0";sn.textContent=m.song||"";const a=document.createElement("a");a.href="https://open.spotify.com/artist/7Mi8RpF66gGb90bb3B1kbb";a.target="_blank";a.rel="noopener";a.textContent="▶ Listen to SXNDHU on Spotify";const d=document.createElement("div");d.textContent=m.text||"Today's song, chosen for you ❤️";c.append(t,sn,d,a);box.appendChild(c);}
+ else if(m.special==="song"){const c=document.createElement("div");c.className="songCard";const t=document.createElement("div");t.innerHTML="🎵 <b>Song of the Day — for Her</b> 💖<br>";const sn=document.createElement("div");sn.style.cssText="font-size:19px;font-weight:800;margin:6px 0";sn.textContent=m.song||"";const ar=document.createElement("div");ar.textContent=m.artist||"";const d=document.createElement("div");d.textContent=m.text||"Today's song, chosen for you ❤️";c.append(t,sn,ar,d);const q=encodeURIComponent(((m.song||"")+" "+(m.artist||"")).trim());[["▶ Spotify","https://open.spotify.com/search/"+q],["▶ YouTube","https://www.youtube.com/results?search_query="+q]].forEach(([label,href])=>{const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener";a.textContent=label;a.style.cssText="display:inline-block;margin:8px 5px 0";c.appendChild(a);});if(typeof m.link==="string"&&/^https:\/\/(music\.apple\.com|open\.spotify\.com|www\.youtube\.com)\//.test(m.link)){const a=document.createElement("a");a.href=m.link;a.target="_blank";a.rel="noopener";a.textContent="▶ Listen";a.style.cssText="display:inline-block;margin:8px 5px 0";c.appendChild(a);}box.appendChild(c);}
  else if(m.special==="hug"){const c=document.createElement("div");c.className="hugCard";c.textContent="🤗💖 A big warm hug for you 💖🤗";box.appendChild(c);floatHearts();}
  else if(m.text){const b=document.createElement("div");b.className="body";b.textContent=m.text;box.appendChild(b);}
  if(typeof m.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(m.img)&&m.img.length<220000){
@@ -455,18 +475,54 @@ function preparePic(file){
  im.onerror=()=>sys("⚠️ That picture could not be opened.");
  im.src=url;
 }
-const SONGS=["Respect Code","Immortal","Trackday","Mard Daler","Amiri","Feem!","Gucci Sign","Slotha Ride","Snakes","WAR","Mute","MIRZA","BLACK RONIN","LICENCY","100 Killa","PANJAAB","Real Talk","Haryana X Punjab","Wicked","Immortal (Slow and Reverb)","Respect Code (Slow and Reverb)"];
-SONGS.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent="🎵 "+n;$("songSel").appendChild(o);});
+let selectedSong=null,songLoaded=false;
+function toggleSongPanel(open){
+ const panel=$("songPanel");const show=open===true?true:!panel.classList.contains("open");
+ panel.classList.toggle("open",show);
+ if(show){$("songSearch").focus();if(!songLoaded)searchSongs("romantic love songs");}
+}
+$("songBtn").onclick=()=>toggleSongPanel();
+async function searchSongs(q){
+ q=(q||"").trim();if(!q)return;
+ $("songStatus").textContent="Searching worldwide for “"+q+"”…";
+ $("spotifySearch").href="https://open.spotify.com/search/"+encodeURIComponent(q);
+ $("youtubeSearch").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+ try{
+  const r=await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity=song&limit=12");
+  if(!r.ok)throw new Error("search");
+  const data=await r.json();songLoaded=true;
+  const box=$("songResults");box.innerHTML="";selectedSong=null;$("dedicateBtn").disabled=true;
+  (data.results||[]).forEach(track=>{
+   const b=document.createElement("button");b.type="button";b.className="songRow";
+   if(track.artworkUrl100){const im=document.createElement("img");im.src=track.artworkUrl100;im.alt="";im.loading="lazy";b.appendChild(im);}
+   const st=document.createElement("span");st.className="st";
+   const title=document.createElement("b");title.textContent=track.trackName||"Song";
+   const artist=document.createElement("span");artist.textContent=track.artistName||"";
+   st.append(title,artist);b.appendChild(st);
+   b.onclick=()=>{document.querySelectorAll(".songRow").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+    selectedSong={song:track.trackName||"",artist:track.artistName||"",link:track.trackViewUrl||""};
+    $("dedicateBtn").disabled=false;$("songStatus").textContent="Selected: "+selectedSong.song+" — "+selectedSong.artist;};
+   box.appendChild(b);
+  });
+  $("songStatus").textContent=(data.results||[]).length?"Tap a song to select it, then Send Song for Her.":"No songs found — try another name, or search on Spotify / YouTube below.";
+ }catch(e){
+  songLoaded=true;
+  selectedSong={song:q,artist:"",link:""};$("dedicateBtn").disabled=false;
+  $("songStatus").textContent="Live search could not load here. You can still send “"+q+"” — she will get Spotify and YouTube links for it.";
+ }
+}
+$("songSearchBtn").onclick=()=>searchSongs($("songSearch").value);
+$("songSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchSongs($("songSearch").value);}});
 const PRAISES=["You are the most beautiful part of my every day.","Your smile makes my whole world brighter.","I am so proud of you, today and always.","You make my heart feel at home, wherever you are.","You are my favourite hello and my hardest goodbye.","Thank you for making me happier than I ever imagined.","You are strong, kind, and truly one of a kind.","Every day with you in my life is a blessing.","You deserve all the love and happiness in this world.","My favourite place in the world is talking to you.","You are the reason I smile for no reason.","I admire you more than words can ever say.","You make ordinary moments feel magical.","You are loved more than you know, every single day."];
 function floatHearts(){for(let i=0;i<10;i++){const h=document.createElement("div");h.className="heart";h.textContent=["💖","❤️","✨","🌙"][i%4];h.style.left=(15+Math.random()*70)+"vw";h.style.animationDelay=(i*0.12)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),3200);}}
-async function sendSpecial(special,text,song){
+async function sendSpecial(special,text,song,artist,link){
  if(!mqttLive&&!nostrLive){sys("⚠️ Not connected yet — wait for the green Live dot, then try again.");return;}
  const mid=uid+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
- await pub({kind:"chat",id:mid,uid,name:myName,country:myCountry,colour:myColour,special,text,song:song||"",ts:Date.now()});
+ await pub({kind:"chat",id:mid,uid,name:myName,country:myCountry,colour:myColour,special,text,song:song||"",artist:artist||"",link:link||"",ts:Date.now()});
 }
 $("praiseBtn").onclick=()=>{const d=new Date();const idx=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%PRAISES.length;sendSpecial("praise",PRAISES[idx]);};
 $("hugBtn").onclick=()=>sendSpecial("hug","");
-$("dedicateBtn").onclick=()=>sendSpecial("song","Today's song, chosen for you ❤️",$("songSel").value);
+$("dedicateBtn").onclick=()=>{if(!selectedSong)return;sendSpecial("song","Today's song, chosen for you ❤️",selectedSong.song,selectedSong.artist,selectedSong.link);toggleSongPanel(false);};
 $("share").onclick=async()=>{
  const data={title:"Moonlight Chat",text:"Join my Moonlight Chat private room — I will give you the password separately 🌙",url:location.href.split("#")[0]};
  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);sys("🔗 Link copied. Send it, and give the password separately — never in the same message if you can avoid it.");}}

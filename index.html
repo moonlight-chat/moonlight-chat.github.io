@@ -70,6 +70,16 @@ footer{border-top:1px solid #ffffff1e;background:#0b1026e6;backdrop-filter:blur(
 .iconbtn{width:48px;height:48px;flex:0 0 auto;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff10;color:#fff;font-size:20px;display:grid;place-items:center}
 #send{width:auto;border-radius:999px;padding:0 20px;background:linear-gradient(145deg,#f2c14e,#e8893a);color:#241505;font-weight:800;border:0;font-size:15px}
 #send:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:7px;flex-wrap:wrap;padding-bottom:8px;align-items:center}
+.actions button,.actions select{background:#ffffff12;color:#fff;border:1px solid #ffffff2e;border-radius:999px;padding:8px 12px;font-size:13.5px}
+.actions select{max-width:190px}.actions select option{color:#111}
+.praiseCard{background:linear-gradient(145deg,#3a2a6b,#6b2a4f);border:1px solid #ffe9a866;border-radius:18px;padding:14px;text-align:center}
+.praiseCard .big{font-size:30px}.praiseCard .pt{font-size:17px;line-height:1.55;margin:6px 0}
+.songCard{background:linear-gradient(145deg,#123a5c,#3a2a6b);border:1px solid #a8c8ff66;border-radius:18px;padding:14px;text-align:center}
+.songCard a{color:#ffe9a8;font-weight:700}
+.hugCard{text-align:center;font-size:20px;padding:8px}
+.heart{position:fixed;bottom:90px;font-size:28px;pointer-events:none;z-index:20;animation:floatUp 2.4s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-260px) scale(1.4);opacity:0}}
 .privnote{margin:8px 2px 0;font-size:12px;color:#8b96c9;line-height:1.5}
 dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop{background:#000c}dialog img{max-width:96vw;max-height:90dvh;border-radius:14px;display:block}
 #peopleBtn{display:none}
@@ -138,6 +148,12 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop
    <div id="scroll"><div id="msgs" aria-live="polite"></div><div id="typing"></div></div>
    <footer><div class="fwrap">
     <div id="preview"><img id="previewImg" alt="Picture ready to send"><span>Picture ready — add a caption if you like, then press Send.</span><button class="ghost" id="removePic" type="button">Remove</button></div>
+    <div class="actions">
+     <button type="button" id="praiseBtn">💌 Daily praise</button>
+     <button type="button" id="hugBtn">🤗 Send a hug</button>
+     <select id="songSel" aria-label="Choose a song for her"></select>
+     <button type="button" id="dedicateBtn">🎵 Song for Her</button>
+    </div>
     <div class="emojis" id="emojis" aria-label="Quick emoji"></div>
     <form class="composer" id="form">
      <button class="iconbtn" id="picBtn" type="button" title="Send a picture" aria-label="Send a picture">📷</button>
@@ -225,7 +241,10 @@ function render(m){
  const when=document.createElement("span");when.className="when";
  when.textContent=new Intl.DateTimeFormat("en-CA",{hour:"numeric",minute:"2-digit"}).format(new Date(m.ts||Date.now()));
  who.appendChild(when);box.appendChild(who);
- if(m.text){const b=document.createElement("div");b.className="body";b.textContent=m.text;box.appendChild(b);}
+ if(m.special==="praise"){const c=document.createElement("div");c.className="praiseCard";c.innerHTML='<div class="big">💌✨</div><div class="pt"></div><div>— with love, every single day 🌙</div>';c.querySelector(".pt").textContent=m.text||"";box.appendChild(c);}
+ else if(m.special==="song"){const c=document.createElement("div");c.className="songCard";const t=document.createElement("div");t.innerHTML="🎵 <b>Song of the Day — for Her</b> 💖<br>";const sn=document.createElement("div");sn.style.cssText="font-size:19px;font-weight:800;margin:6px 0";sn.textContent=m.song||"";const a=document.createElement("a");a.href="https://open.spotify.com/artist/7Mi8RpF66gGb90bb3B1kbb";a.target="_blank";a.rel="noopener";a.textContent="▶ Listen to SXNDHU on Spotify";const d=document.createElement("div");d.textContent=m.text||"Today's song, chosen for you ❤️";c.append(t,sn,d,a);box.appendChild(c);}
+ else if(m.special==="hug"){const c=document.createElement("div");c.className="hugCard";c.textContent="🤗💖 A big warm hug for you 💖🤗";box.appendChild(c);floatHearts();}
+ else if(m.text){const b=document.createElement("div");b.className="body";b.textContent=m.text;box.appendChild(b);}
  if(typeof m.img==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(m.img)&&m.img.length<220000){
   const im=document.createElement("img");im.className="pic";im.src=m.img;im.alt="Picture from "+(m.name||"Guest");im.loading="lazy";
   im.onclick=()=>{$("lightImg").src=m.img;$("lightbox").showModal();};box.appendChild(im);}
@@ -387,6 +406,18 @@ function preparePic(file){
  im.onerror=()=>sys("⚠️ That picture could not be opened.");
  im.src=url;
 }
+const SONGS=["Respect Code","Immortal","Trackday","Mard Daler","Amiri","Feem!","Gucci Sign","Slotha Ride","Snakes","WAR","Mute","MIRZA","BLACK RONIN","LICENCY","100 Killa","PANJAAB","Real Talk","Haryana X Punjab","Wicked","Immortal (Slow and Reverb)","Respect Code (Slow and Reverb)"];
+SONGS.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent="🎵 "+n;$("songSel").appendChild(o);});
+const PRAISES=["You are the most beautiful part of my every day.","Your smile makes my whole world brighter.","I am so proud of you, today and always.","You make my heart feel at home, wherever you are.","You are my favourite hello and my hardest goodbye.","Thank you for making me happier than I ever imagined.","You are strong, kind, and truly one of a kind.","Every day with you in my life is a blessing.","You deserve all the love and happiness in this world.","My favourite place in the world is talking to you.","You are the reason I smile for no reason.","I admire you more than words can ever say.","You make ordinary moments feel magical.","You are loved more than you know, every single day."];
+function floatHearts(){for(let i=0;i<10;i++){const h=document.createElement("div");h.className="heart";h.textContent=["💖","❤️","✨","🌙"][i%4];h.style.left=(15+Math.random()*70)+"vw";h.style.animationDelay=(i*0.12)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),3200);}}
+async function sendSpecial(special,text,song){
+ if(!mqttLive&&!nostrLive){sys("⚠️ Not connected yet — wait for the green Live dot, then try again.");return;}
+ const mid=uid+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+ await pub({kind:"chat",id:mid,uid,name:myName,country:myCountry,colour:myColour,special,text,song:song||"",ts:Date.now()});
+}
+$("praiseBtn").onclick=()=>{const d=new Date();const idx=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%PRAISES.length;sendSpecial("praise",PRAISES[idx]);};
+$("hugBtn").onclick=()=>sendSpecial("hug","");
+$("dedicateBtn").onclick=()=>sendSpecial("song","Today's song, chosen for you ❤️",$("songSel").value);
 $("share").onclick=async()=>{
  const data={title:"Moonlight Chat",text:"Join my Moonlight Chat private room — I will give you the password separately 🌙",url:location.href.split("#")[0]};
  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);sys("🔗 Link copied. Send it, and give the password separately — never in the same message if you can avoid it.");}}

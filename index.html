@@ -1,104 +1,220 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Moonlight Chat — Canada 🇨🇦 · India 🇮🇳</title>
-<meta name="description" content="Public Moonlight Chat for Canada and India. Instant, free, no sign-up, no history. Pictures welcome.">
+<title>Moonlight Chat — Private Room</title>
+<meta name="description" content="Moonlight Chat private password room. Canada and India. Instant, free, no sign-up, no history.">
 <meta name="theme-color" content="#0b1026">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
 <style>
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#f4f1e8;background:radial-gradient(900px 500px at 85% -10%,#3b2d6b 0,transparent 60%),radial-gradient(700px 420px at -10% 110%,#123a5c 0,transparent 55%),linear-gradient(180deg,#070b1d,#0b1026 55%,#0a1428);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-.stars{position:fixed;inset:0;pointer-events:none;opacity:.75;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 8%,#ffe9a8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 12%,#cfe4ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 42%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 68% 48%,#ffe9a8 50%,transparent 51%)}
-header{position:relative;padding:14px 16px 10px;border-bottom:1px solid #ffffff22;background:#0b1026cc;backdrop-filter:blur(10px);z-index:2}
-.wrap{max-width:920px;margin:0 auto;width:100%}
-.top{display:flex;gap:12px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(24px,5vw,38px);margin:0;letter-spacing:.2px}h1 .moon{filter:drop-shadow(0 0 14px #ffe9a8aa)}
-.tag{margin:3px 0 0;color:#cfd6ff;font-size:14px}.tag b{color:#ffe9a8;font-weight:650}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff2e;background:#ffffff12;border-radius:999px;padding:7px 11px;font-size:13px;white-space:nowrap}
-.dot{width:9px;height:9px;border-radius:50%;background:#f5b942;box-shadow:0 0 10px #f5b942}.dot.on{background:#43d17c;box-shadow:0 0 10px #43d17c}.dot.off{background:#e5534b;box-shadow:0 0 10px #e5534b}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;align-items:center}
-.meta .pill{font-size:12.5px;color:#e8ebff}button{font:inherit;cursor:pointer}
-.ghost{background:#ffffff12;color:#fff;border:1px solid #ffffff2e;border-radius:999px;padding:7px 12px;font-size:13px}.ghost:hover{background:#ffffff22}
-main{position:relative;flex:1;overflow-y:auto;padding:16px;scroll-behavior:smooth}
-#msgs{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
-.sys{align-self:center;text-align:center;color:#c9d2ff;background:#ffffff10;border:1px solid #ffffff1f;border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.5;max-width:640px}
-.msg{max-width:min(78%,620px);align-self:flex-start;background:#ffffff14;border:1px solid #ffffff20;border-radius:18px 18px 18px 6px;padding:9px 12px 8px;box-shadow:0 8px 24px #0005;word-wrap:break-word;overflow-wrap:anywhere}
-.msg.me{align-self:flex-end;background:linear-gradient(145deg,#5b4bc4,#7a4fa3);border-color:#ffffff33;border-radius:18px 18px 6px 18px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#eef1ff;background:radial-gradient(900px 520px at 88% -10%,#3b2d6b66,transparent 60%),radial-gradient(760px 460px at -10% 112%,#123a5c66,transparent 55%),linear-gradient(180deg,#070b1d,#0b1026 55%,#0a1428);height:100dvh;overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+/* Gate */
+#gate{position:fixed;inset:0;display:grid;place-items:center;padding:18px;z-index:10;background:radial-gradient(700px 420px at 50% -10%,#4a3a8a55,transparent 65%)}
+.card{width:min(430px,100%);background:#101736e8;border:1px solid #ffffff24;border-radius:24px;padding:28px 26px 22px;box-shadow:0 30px 80px #000a;backdrop-filter:blur(14px)}
+.logo{font-size:44px;line-height:1;filter:drop-shadow(0 0 16px #ffe9a899)}
+h1{margin:10px 0 4px;font-size:30px;letter-spacing:.2px}
+.sub{margin:0 0 20px;color:#b9c2ec;font-size:14px;line-height:1.55}
+label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9fa9d8;margin:14px 0 6px}
+.field{width:100%;background:#ffffff10;color:#fff;border:1px solid #ffffff2e;border-radius:14px;padding:13px 14px;font-size:16px;outline:none}
+.field:focus{border-color:#ffe9a8;box-shadow:0 0 0 3px #ffe9a833}
+select.field option{color:#111}
+.pwrow{display:flex;gap:8px}.pwrow .field{flex:1}
+.eye{flex:0 0 auto;background:#ffffff12;color:#fff;border:1px solid #ffffff2e;border-radius:14px;padding:0 14px;font-size:17px}
+#enter{width:100%;margin-top:20px;border:0;border-radius:999px;padding:14px;background:linear-gradient(145deg,#f2c14e,#e8893a);color:#241505;font-weight:800;font-size:16px}
+#enter:disabled{opacity:.5;cursor:wait}
+.hint{margin:14px 2px 0;font-size:12.5px;color:#9fa9d8;line-height:1.55}
+.err{display:none;margin-top:12px;background:#e5534b22;border:1px solid #e5534b66;color:#ffb4ae;border-radius:12px;padding:10px 12px;font-size:13.5px}
+/* App */
+#app{display:none;height:100dvh;flex-direction:column}
+header{border-bottom:1px solid #ffffff1e;background:#0b1026d9;backdrop-filter:blur(12px);z-index:3}
+.hwrap{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.htitle{flex:1;min-width:0}.htitle b{font-size:19px}.htitle span{display:block;color:#9fa9d8;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff2e;background:#ffffff10;border-radius:999px;padding:7px 11px;font-size:12.5px;white-space:nowrap;color:#e8ebff}
+.dot{width:9px;height:9px;border-radius:50%;background:#f5b942;box-shadow:0 0 10px #f5b942}.dot.on{background:#43d17c;box-shadow:0 0 10px #43d17c}
+.ghost{background:#ffffff10;color:#fff;border:1px solid #ffffff2e;border-radius:999px;padding:7px 12px;font-size:13px}.ghost:hover{background:#ffffff20}
+main{flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:272px 1fr;gap:0}
+aside{border-right:1px solid #ffffff1a;padding:16px 14px;overflow-y:auto;background:#0d1430aa}
+aside h2{margin:2px 4px 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9fa9d8}
+aside .note2{margin:0 4px 14px;font-size:12.5px;color:#8b96c9;line-height:1.5}
+.person{display:flex;align-items:center;gap:11px;padding:10px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1c;margin-bottom:8px}
+.avatar{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#141033;font-size:16px;position:relative}
+.avatar i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#43d17c;border:2px solid #0d1430}
+.person .pn{flex:1;min-width:0}.person .pn b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person .pn span{font-size:12px;color:#9fa9d8}
+.you{font-size:10.5px;font-weight:800;letter-spacing:.06em;background:#ffe9a8;color:#241505;border-radius:999px;padding:3px 8px}
+.clocks{margin-top:16px;display:grid;gap:8px}
+.clock{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:16px;padding:11px 13px;font-size:13.5px;display:flex;justify-content:space-between;color:#cfd6ff}
+.clock b{color:#fff}
+#chatcol{display:flex;flex-direction:column;min-height:0;min-width:0}
+#scroll{flex:1;overflow-y:auto;padding:18px 18px 8px;scroll-behavior:smooth}
+#msgs{display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
+.sys{align-self:center;text-align:center;color:#c9d2ff;background:#ffffff0e;border:1px solid #ffffff1c;border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.55;max-width:620px}
+.msg{max-width:min(78%,600px);align-self:flex-start;background:#ffffff12;border:1px solid #ffffff1e;border-radius:18px 18px 18px 6px;padding:9px 13px 8px;box-shadow:0 8px 24px #0005;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:linear-gradient(145deg,#5b4bc4,#7a4fa3);border-color:#ffffff30;border-radius:18px 18px 6px 18px}
 .who{font-size:12.5px;font-weight:700;margin-bottom:3px}.when{font-weight:400;color:#d8dcff;font-size:11.5px;margin-left:6px}
-.body{white-space:pre-wrap;line-height:1.45;font-size:15.5px}
-.msg img.pic{display:block;max-width:100%;max-height:420px;border-radius:12px;margin-top:7px;cursor:zoom-in;background:#0006}
-#typing{min-height:20px;color:#cfd6ff;font-size:13px;font-style:italic;padding:2px 4px}
-footer{position:relative;border-top:1px solid #ffffff22;background:#0b1026e6;backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:2}
-.identity{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.identity input,.identity select{background:#ffffff14;color:#fff;border:1px solid #ffffff2e;border-radius:12px;padding:9px 11px;font:inherit;font-size:14px;outline:none}
-.identity input{flex:1;min-width:150px}.identity select option{color:#111}
-.identity input:focus,.identity select:focus,#text:focus{border-color:#ffe9a8}
-#preview{display:none;align-items:center;gap:10px;margin-bottom:9px;background:#ffffff10;border:1px dashed #ffffff3a;border-radius:14px;padding:8px}
-#preview img{width:64px;height:64px;object-fit:cover;border-radius:10px}#preview span{flex:1;font-size:13px;color:#dfe4ff}
-.emojis{display:flex;gap:2px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}.emojis button{background:none;border:0;font-size:21px;padding:3px 5px;border-radius:9px}.emojis button:hover{background:#ffffff1c}
+.body{white-space:pre-wrap;line-height:1.5;font-size:15.5px}
+.msg img.pic{display:block;max-width:100%;max-height:420px;border-radius:12px;margin-top:7px;cursor:zoom-in}
+#typing{min-height:22px;color:#b9c2ec;font-size:13px;font-style:italic;padding:2px 4px;max-width:760px;margin:0 auto;width:100%}
+footer{border-top:1px solid #ffffff1e;background:#0b1026e6;backdrop-filter:blur(12px);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.fwrap{max-width:760px;margin:0 auto}
+#preview{display:none;align-items:center;gap:10px;margin-bottom:9px;background:#ffffff0e;border:1px dashed #ffffff38;border-radius:14px;padding:8px}
+#preview img{width:60px;height:60px;object-fit:cover;border-radius:10px}#preview span{flex:1;font-size:13px;color:#dfe4ff}
+.emojis{display:flex;gap:2px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}.emojis button{background:none;border:0;font-size:20px;padding:3px 5px;border-radius:9px}.emojis button:hover{background:#ffffff1c}
 .composer{display:flex;gap:8px;align-items:flex-end}
-#text{flex:1;resize:none;max-height:130px;background:#ffffff14;color:#fff;border:1px solid #ffffff2e;border-radius:16px;padding:12px 13px;font:inherit;font-size:16px;outline:none;line-height:1.4}
-#text::placeholder{color:#aab3dd}
-.iconbtn{width:48px;height:48px;flex:0 0 auto;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font-size:21px;display:grid;place-items:center}
+#text{flex:1;resize:none;max-height:130px;background:#ffffff10;color:#fff;border:1px solid #ffffff2e;border-radius:16px;padding:12px 13px;font-size:16px;outline:none;line-height:1.4}
+#text:focus{border-color:#ffe9a8}#text::placeholder{color:#8b96c9}
+.iconbtn{width:48px;height:48px;flex:0 0 auto;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff10;color:#fff;font-size:20px;display:grid;place-items:center}
 #send{width:auto;border-radius:999px;padding:0 20px;background:linear-gradient(145deg,#f2c14e,#e8893a);color:#241505;font-weight:800;border:0;font-size:15px}
 #send:disabled{opacity:.45;cursor:not-allowed}
-.note{margin:8px 2px 0;font-size:12px;color:#9fa9d8;line-height:1.45}
+.privnote{margin:8px 2px 0;font-size:12px;color:#8b96c9;line-height:1.5}
 dialog{border:0;background:transparent;padding:0;max-width:96vw}dialog::backdrop{background:#000c}dialog img{max-width:96vw;max-height:90dvh;border-radius:14px;display:block}
-@media(max-width:560px){.msg{max-width:88%}header{padding:11px 12px 9px}main{padding:12px 10px}#send{padding:0 15px}.pill.hideS{display:none}}
+#peopleBtn{display:none}
+@media(max-width:760px){
+ main{grid-template-columns:1fr}
+ aside{display:none;position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:6;background:#0d1430f5;box-shadow:30px 0 60px #000a}
+ aside.open{display:block}
+ #peopleBtn{display:inline-flex}
+ .msg{max-width:88%}#scroll{padding:14px 12px 6px}.hideS{display:none}
+}
 </style>
 </head>
 <body>
-<div class="stars" aria-hidden="true"></div>
-<header><div class="wrap">
-<div class="top"><div><h1><span class="moon">🌙</span> Moonlight Chat</h1><p class="tag">Canada 🇨🇦 &nbsp;·&nbsp; India 🇮🇳 &nbsp;—&nbsp; <b>instant · free · no sign-up · no history</b></p></div>
-<span class="pill" title="Connection"><span class="dot" id="dot"></span><span id="status">Connecting…</span></span></div>
-<div class="meta">
-<span class="pill">👥 <span id="online">1 here now</span></span>
-<span class="pill hideS">🇨🇦 Toronto <span id="caTime">—</span></span>
-<span class="pill hideS">🇮🇳 India <span id="inTime">—</span></span>
-<button class="ghost" id="share" type="button">🔗 Share</button>
-<button class="ghost" id="moonPic" type="button">🌕 Send a moon picture</button><button class="ghost" id="clear" type="button">🧹 Clear my screen</button>
-</div></div></header>
-<main id="scroll"><div class="wrap"><div id="msgs" aria-live="polite"></div><div id="typing"></div></div></main>
-<footer><div class="wrap">
-<div class="identity">
-<input id="name" maxlength="24" autocomplete="nickname" aria-label="Your display name" placeholder="Your name (or stay a guest)">
-<select id="country" aria-label="Where are you chatting from?">
-<option value="🇨🇦 Canada">🇨🇦 Canada</option>
-<option value="🇮🇳 India">🇮🇳 India</option>
-<option value="🌍 Elsewhere">🌍 Elsewhere</option>
-</select></div>
-<div id="preview"><img id="previewImg" alt="Picture ready to send"><span>Picture ready — add a caption if you like, then press Send.</span><button class="ghost" id="removePic" type="button">Remove</button></div>
-<div class="emojis" id="emojis" aria-label="Quick emoji"></div>
-<form class="composer" id="form">
-<button class="iconbtn" id="picBtn" type="button" title="Send a picture" aria-label="Send a picture">📷</button>
-<input id="file" type="file" accept="image/*" aria-label="Choose a picture to send" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
-<textarea id="text" rows="1" maxlength="1000" placeholder="Say hello… / ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ… / नमस्ते…" aria-label="Message"></textarea>
-<button class="iconbtn" id="send" type="submit" disabled>Send ➤</button>
-</form>
-<p class="note">🌙 <b>Public room:</b> anyone with this link can read and join — never share passwords, addresses, or private details. <b>No history:</b> messages and pictures are sent live only (never retained or stored by this page); refreshing clears everything, and people who arrive later cannot see what was said before. Pictures are shrunk on your device before sending. Be kind. 💛</p>
-</div></footer>
+
+<section id="gate" aria-label="Enter Moonlight Chat">
+ <form class="card" id="gateForm">
+  <div class="logo">🌙</div>
+  <h1>Moonlight Chat</h1>
+  <p class="sub">Private room for Canada 🇨🇦 &amp; India 🇮🇳.<br>One person sets the password — the other person enters the <b>same password</b> to join. Only people inside this password room can see each other.</p>
+  <label for="gname">Your name</label>
+  <input class="field" id="gname" maxlength="24" autocomplete="nickname" placeholder="Your name">
+  <label for="gcountry">Where are you?</label>
+  <select class="field" id="gcountry">
+   <option value="🇨🇦 Canada">🇨🇦 Canada</option>
+   <option value="🇮🇳 India">🇮🇳 India</option>
+   <option value="🌍 Elsewhere">🌍 Elsewhere</option>
+  </select>
+  <label for="gpass">Room password</label>
+  <div class="pwrow">
+   <input class="field" id="gpass" type="password" minlength="4" maxlength="64" autocomplete="current-password" placeholder="Set it, or enter the same one she/he gave you" required>
+   <button class="eye" id="eye" type="button" aria-label="Show or hide password">👁️</button>
+  </div>
+  <div class="err" id="gateErr"></div>
+  <button id="enter" type="submit">Enter chat ➤</button>
+  <p class="hint">🔒 The password is never sent anywhere and never put in the link. It creates your private room and encrypts every message on your device. Wrong password = a different, empty room. No sign-up · no history · refresh clears everything.</p>
+ </form>
+</section>
+
+<div id="app">
+ <header><div class="hwrap">
+  <button class="ghost" id="peopleBtn" type="button">👥 <span id="peopleCount">1</span></button>
+  <div class="htitle"><b>🌙 Moonlight Chat</b><span id="roomLine">Private password room · Canada 🇨🇦 · India 🇮🇳</span></div>
+  <span class="pill hideS">🇨🇦 <span id="caTime">—</span></span>
+  <span class="pill hideS">🇮🇳 <span id="inTime">—</span></span>
+  <span class="pill"><span class="dot" id="dot"></span><span id="status">Connecting…</span></span>
+  <button class="ghost" id="share" type="button">🔗 Share link</button>
+  <button class="ghost" id="leave" type="button">Leave</button>
+ </div></header>
+
+ <main>
+  <aside id="people" aria-label="People in this room now">
+   <h2>Here now · <span id="online">1</span></h2>
+   <p class="note2">Only real people inside this password room, shown live while their phone/browser is open. Nobody else. No bots, no fake names — when someone leaves, they disappear.</p>
+   <div id="peopleList"></div>
+   <div class="clocks">
+    <div class="clock"><span>🇨🇦 Canada (Toronto)</span><b id="caTime2">—</b></div>
+    <div class="clock"><span>🇮🇳 India</span><b id="inTime2">—</b></div>
+   </div>
+   <div style="display:grid;gap:8px;margin-top:16px">
+    <button class="ghost" id="moonPic" type="button">🌕 Send a moon picture</button>
+    <button class="ghost" id="clear" type="button">🧹 Clear my screen</button>
+   </div>
+  </aside>
+
+  <section id="chatcol">
+   <div id="scroll"><div id="msgs" aria-live="polite"></div><div id="typing"></div></div>
+   <footer><div class="fwrap">
+    <div id="preview"><img id="previewImg" alt="Picture ready to send"><span>Picture ready — add a caption if you like, then press Send.</span><button class="ghost" id="removePic" type="button">Remove</button></div>
+    <div class="emojis" id="emojis" aria-label="Quick emoji"></div>
+    <form class="composer" id="form">
+     <button class="iconbtn" id="picBtn" type="button" title="Send a picture" aria-label="Send a picture">📷</button>
+     <input id="file" type="file" accept="image/*" aria-label="Choose a picture to send" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
+     <textarea id="text" rows="1" maxlength="1000" placeholder="Say hello… / ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ… / नमस्ते…" aria-label="Message"></textarea>
+     <button class="iconbtn" id="send" type="submit" disabled>Send ➤</button>
+    </form>
+    <p class="privnote">🔒 Private password room — messages &amp; pictures are encrypted on your device and sent live only. Nothing is stored; refreshing or leaving clears everything, and late arrivals cannot see earlier messages. Share the link freely, but share the password only with your person.</p>
+   </div></footer>
+  </section>
+ </main>
+</div>
+
 <dialog id="lightbox"><img id="lightImg" alt="Enlarged picture"></dialog>
+
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://unpkg.com/nostr-tools@2.17.0/lib/nostr.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nostr-tools@2.17.0/lib/nostr.bundle.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const BASE="moonlight-chat-ca-in-7f3a/v1", ROOM="moonlight-chat-ca-in-7f3a";
-const joinedAt=Date.now();
-const uid=Math.random().toString(36).slice(2)+Date.now().toString(36);
+const enc=new TextEncoder(), dec=new TextDecoder();
+const uid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));
 const colours=["#ffe9a8","#ffb3c7","#a8e6cf","#a8c8ff","#ffd3a8","#d3a8ff","#a8fff0"];
 const myColour=colours[Math.floor(Math.random()*colours.length)];
-const seen=new Set(), peers=new Map(), pending=new Map();
-let pendingPic="", lastSent=0, typingTimer=0, mqttLive=false, nostrLive=false;
-try{$("name").value=localStorage.getItem("moonlight-name")||"";$("country").value=localStorage.getItem("moonlight-country")||"🇨🇦 Canada";}catch(e){}
-if(!$("name").value)$("name").placeholder="Guest-"+uid.slice(0,4)+" (tap to add your name)";
-const displayName=()=>($("name").value.trim()||("Guest-"+uid.slice(0,4))).slice(0,24);
-["name","country"].forEach(id=>$(id).addEventListener("change",()=>{try{localStorage.setItem("moonlight-name",$("name").value.trim());localStorage.setItem("moonlight-country",$("country").value);}catch(e){} announce();}));
-function clock(){const f=tz=>new Intl.DateTimeFormat("en-CA",{hour:"numeric",minute:"2-digit",timeZone:tz}).format(new Date());$("caTime").textContent=f("America/Toronto");$("inTime").textContent=f("Asia/Kolkata");}
+let myName="",myCountry="🇨🇦 Canada",roomId="",base="",key=null,joinedAt=0;
+let mqttLive=false,nostrLive=false,pendingPic="",lastSent=0,typingTimer=0,client=null,pool=null,secretKey=null;
+const seen=new Set(),peers=new Map(),pending=new Map();
+
+try{$("gname").value=localStorage.getItem("moonlight-name")||"";$("gcountry").value=localStorage.getItem("moonlight-country")||"🇨🇦 Canada";}catch(e){}
+$("eye").onclick=()=>{$("gpass").type=$("gpass").type==="password"?"text":"password";$("gpass").focus();};
+
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(password){
+ const km=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey","deriveBits"]);
+ const salt=enc.encode("moonlight-chat-private-room-v2");
+ key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode("moonlight-chat-room-id-v2"),iterations:120000,hash:"SHA-256"},km,128);
+ roomId=[...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ base="moonlight-v2/"+roomId;
+}
+async function seal(obj){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(obj)));
+ return JSON.stringify({v:2,iv:b64(iv),ct:b64(ct)});
+}
+async function unseal(s){
+ try{const e=JSON.parse(s);if(e.v!==2)return null;
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(e.iv)},key,unb64(e.ct));
+  return JSON.parse(dec.decode(pt));}catch(err){return null;}
+}
+
+$("gateForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const pass=$("gpass").value;
+ if(pass.length<4){showErr("Password must be at least 4 characters. Use a longer one only you two know.");return;}
+ $("enter").disabled=true;$("enter").textContent="Opening your room…";
+ try{
+  myName=($("gname").value.trim()||("Guest-"+uid.slice(0,4))).slice(0,24);
+  myCountry=$("gcountry").value;
+  try{localStorage.setItem("moonlight-name",myName);localStorage.setItem("moonlight-country",myCountry);}catch(err){}
+  await derive(pass);$("gpass").value="";
+  joinedAt=Date.now();
+  $("gate").style.display="none";$("app").style.display="flex";
+  start();
+ }catch(err){showErr("Could not open the room on this browser. Please try again.");$("enter").disabled=false;$("enter").textContent="Enter chat ➤";}
+});
+function showErr(t){$("gateErr").textContent=t;$("gateErr").style.display="block";}
+
+function clock(){const f=tz=>new Intl.DateTimeFormat("en-CA",{hour:"numeric",minute:"2-digit",timeZone:tz}).format(new Date());
+ $("caTime").textContent=f("America/Toronto");$("inTime").textContent=f("Asia/Kolkata");
+ $("caTime2").textContent=f("America/Toronto");$("inTime2").textContent=f("Asia/Kolkata");}
 clock();setInterval(clock,20000);
-"😀 😂 🥰 🙏 👍 ❤️ 🌙 ☕ 🍁 🪔 🎉 😴 🤔 👀 🔥".split(" ").forEach(e=>{const b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{$("text").value+=e;$("text").focus();};$("emojis").appendChild(b);});
+"😀 😂 🥰 🙏 👍 ❤️ 🌙 ☕ 🍁 🪔 🎉 😴 🤔 👀 🔥".split(" ").forEach(em=>{const b=document.createElement("button");b.type="button";b.textContent=em;b.onclick=()=>{$("text").value+=em;$("text").focus();};$("emojis").appendChild(b);});
+
 function sys(t){const d=document.createElement("div");d.className="sys";d.textContent=t;$("msgs").appendChild(d);scrollDown();}
 function scrollDown(){$("scroll").scrollTop=$("scroll").scrollHeight;}
 function render(m){
@@ -117,87 +233,137 @@ function render(m){
  while($("msgs").children.length>200)$("msgs").firstChild.remove();
  scrollDown();
 }
-$("lightbox").onclick=()=> $("lightbox").close();
-function maybeComplete(id){
- const p=pending.get(id);if(!p||!p.msg)return;
- if(p.parts.filter(Boolean).length>=p.total){p.msg.img=p.parts.join("");pending.delete(id);render(p.msg);}
-}
-function handle(kind,m){
+$("lightbox").onclick=()=>$("lightbox").close();
+function maybeComplete(id){const p=pending.get(id);if(!p||!p.msg)return;
+ if(p.parts.filter(Boolean).length>=p.total){p.msg.img=p.parts.join("");pending.delete(id);render(p.msg);}}
+function handle(m){
  if(!m||typeof m!=="object")return;
- if(m.ts&&m.ts<joinedAt-15000)return;
- if(kind==="chat"){
+ if(m.ts&&m.ts<joinedAt-20000)return;
+ if(m.kind==="chat"){
   if(m.imgParts&&!m.img&&!seen.has(m.id)){
    const p=pending.get(m.id)||{msg:null,parts:[],total:m.imgParts};
    p.msg=m;p.total=m.imgParts;pending.set(m.id,p);maybeComplete(m.id);
-   setTimeout(()=>{const q=pending.get(m.id);if(q&&q.msg){pending.delete(m.id);if(q.msg.text)render(q.msg);else sys("📷 A picture could not be delivered in full — please ask them to send it again.");}},25000);
+   setTimeout(()=>{const q=pending.get(m.id);if(q&&q.msg){pending.delete(m.id);if(q.msg.text)render(q.msg);else sys("📷 A picture could not be delivered in full — please ask them to send it again.");}},30000);
   }else render(m);
  }
- else if(kind==="imgchunk"&&m.id&&m.part>=0&&m.total>0&&m.total<12&&typeof m.data==="string"&&m.data.length<40000){
+ else if(m.kind==="imgchunk"&&m.id&&m.part>=0&&m.total>0&&m.total<12&&typeof m.data==="string"&&m.data.length<40000){
   const p=pending.get(m.id)||{msg:null,parts:[],total:m.total};
   p.parts[m.part]=m.data;p.total=m.total;pending.set(m.id,p);maybeComplete(m.id);
  }
- else if(kind==="presence"&&m.uid){const isNew=!peers.has(m.uid)&&m.uid!==uid;peers.set(m.uid,Date.now());if(isNew)sys("✨ "+(m.country||"")+" "+(m.name||"Someone")+" joined the moonlight");updateOnline();}
- else if(kind==="typing"&&m.uid!==uid){$("typing").textContent="✍️ "+(m.name||"Someone")+" is typing…";clearTimeout(typingTimer);typingTimer=setTimeout(()=> $("typing").textContent="",2600);}
-}
-function refreshStatus(){const live=mqttLive||nostrLive;$("status").textContent=live?"Live":"Connecting…";$("dot").className="dot "+(live?"on":"");$("send").disabled=!live;}
-/* Relay 1: free public MQTT broker, non-retained fire-and-forget messages. */
-let client=null;
-try{if(typeof mqtt!=="undefined")client=mqtt.connect("wss://broker.emqx.io:8084/mqtt",{clientId:"moonlight-"+uid,clean:true,connectTimeout:12000,reconnectPeriod:5000,keepalive:30});}catch(e){}
-if(client){
- client.on("connect",()=>{mqttLive=true;refreshStatus();client.subscribe(BASE+"/#",{qos:0});announce();});
- client.on("offline",()=>{mqttLive=false;refreshStatus();});
- client.on("error",()=>{mqttLive=false;refreshStatus();});
- client.on("message",(topic,payload)=>{let m;try{m=JSON.parse(payload.toString());}catch(e){return;}handle(topic.split("/").pop(),m);});
-}
-/* Relay 2: free public Nostr relays on the standard secure port, using ephemeral
-   events (kind 23333) that relays do not store — so there is no history. */
-const RELAYS=["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net","wss://relay.snort.social","wss://nostr.mom","wss://relay.mostr.pub","wss://relay.0xchat.com","wss://nostr.oxtr.dev","wss://offchain.pub","wss://relay.nostr.band"];
-let pool=null, secretKey=null;
-try{
- if(typeof NostrTools!=="undefined"){
-  pool=new NostrTools.SimplePool();
-  secretKey=NostrTools.generateSecretKey();
-  pool.subscribe(RELAYS,{kinds:[23333],"#t":[ROOM],since:Math.floor(joinedAt/1000)-5},{
-   onevent(ev){nostrLive=true;refreshStatus();let m;try{m=JSON.parse(ev.content);}catch(e){return;}handle(m.kind,m);},
-   oneose(){nostrLive=true;refreshStatus();announce();}
-  });
+ else if(m.kind==="presence"&&m.uid){
+  const isNew=!peers.has(m.uid)&&m.uid!==uid;
+  peers.set(m.uid,{name:(m.name||"Guest").slice(0,24),country:m.country||"",colour:m.colour||"#ffe9a8",at:Date.now()});
+  if(isNew)sys("✨ "+(m.country||"")+" "+(m.name||"Someone")+" is here now");
+  updatePeople();
  }
-}catch(e){}
-function pubNostr(obj){
+ else if(m.kind==="bye"&&m.uid&&m.uid!==uid){
+  const p=peers.get(m.uid);peers.delete(m.uid);updatePeople();
+  if(p)sys("🌙 "+p.name+" left the room");
+ }
+ else if(m.kind==="typing"&&m.uid!==uid){
+  $("typing").textContent="✍️ "+(m.name||"Someone")+" is typing…";
+  clearTimeout(typingTimer);typingTimer=setTimeout(()=>$("typing").textContent="",2600);
+ }
+}
+function updatePeople(){
+ const now=Date.now();
+ for(const[k,v]of peers)if(now-v.at>50000)peers.delete(k);
+ peers.set(uid,{name:myName,country:myCountry,colour:myColour,at:now});
+ const list=[...peers.entries()].sort((a,b)=>(a[0]===uid?-1:b[0]===uid?1:a[1].name.localeCompare(b[1].name)));
+ $("online").textContent=list.length;$("peopleCount").textContent=list.length;
+ $("peopleList").innerHTML="";
+ list.forEach(([id,p])=>{
+  const row=document.createElement("div");row.className="person";
+  const av=document.createElement("div");av.className="avatar";av.style.background=p.colour;
+  av.textContent=(p.name.trim()[0]||"🌙").toUpperCase();
+  const dot=document.createElement("i");av.appendChild(dot);
+  const pn=document.createElement("div");pn.className="pn";
+  const b=document.createElement("b");b.textContent=p.name;
+  const s=document.createElement("span");s.textContent=p.country+" · online now";
+  pn.append(b,s);row.append(av,pn);
+  if(id===uid){const y=document.createElement("span");y.className="you";y.textContent="YOU";row.appendChild(y);}
+  $("peopleList").appendChild(row);
+ });
+}
+function refreshStatus(){const live=mqttLive||nostrLive;
+ $("status").textContent=live?"Live":"Connecting…";
+ $("dot").className="dot"+(live?" on":"");$("send").disabled=!live;}
+
+async function pub(obj){
+ const sealed=await seal(obj);
+ if(client&&client.connected)client.publish(base+"/"+obj.kind,sealed,{qos:0,retain:false});
+ pubNostr(sealed,obj.kind==="chat");
+}
+function pubNostr(sealed,isChat){
  if(!pool||!secretKey)return;
  try{
-  const ev=NostrTools.finalizeEvent({kind:23333,created_at:Math.floor(Date.now()/1000),tags:[["t",ROOM]],content:JSON.stringify(obj)},secretKey);
-  const results=pool.publish(RELAYS,ev);results.forEach(p=>p.catch(()=>{}));   if(obj.kind==="chat")Promise.allSettled(results).then(r=>{if(r.every(x=>x.status==="rejected")&&!mqttLive)sys("⚠️ The relays could not deliver that message — please try again in a moment.");});
+  const ev=NostrTools.finalizeEvent({kind:23333,created_at:Math.floor(Date.now()/1000),tags:[["t","moonlight-"+roomId]],content:sealed},secretKey);
+  const results=pool.publish(RELAYS,ev);results.forEach(p=>p.catch(()=>{}));
+  if(isChat)Promise.allSettled(results).then(r=>{if(r.every(x=>x.status==="rejected")&&!mqttLive)sys("⚠️ The relays could not deliver that message — please try again in a moment.");});
  }catch(e){}
 }
-function pub(kind,obj){
- if(client&&client.connected)client.publish(BASE+"/"+kind,JSON.stringify(obj),{qos:0,retain:false});
- if(kind==="chat"&&obj.img&&obj.img.length>40000){
-  const chunks=[];for(let i=0;i<obj.img.length;i+=32000)chunks.push(obj.img.slice(i,i+32000));
-  const head=Object.assign({},obj,{kind:"chat",img:undefined,imgParts:chunks.length});
-  pubNostr(head);
-  chunks.forEach((data,i)=>setTimeout(()=>pubNostr({kind:"imgchunk",id:obj.id,uid,part:i,total:chunks.length,data,ts:Date.now()}),180*(i+1)));
- }else pubNostr(Object.assign({kind},obj));
+const RELAYS=["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net","wss://relay.snort.social","wss://nostr.mom","wss://relay.mostr.pub","wss://relay.0xchat.com","wss://nostr.oxtr.dev","wss://offchain.pub","wss://relay.nostr.band","wss://relay.nostr.wine","wss://purplerelay.com"];
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
+function announce(){pub({kind:"presence",uid,name:myName,country:myCountry,colour:myColour,ts:Date.now()});}
+
+function start(){
+ updatePeople();refreshStatus();
+ sys("🌙 Welcome, "+myName+". This is your private password room — only a person who enters the same password can join, see you here, or read messages. Nothing is saved.");
+ /* Relay 1: public MQTT brokers (try each until one connects; works in India & Canada). */
+ let bi=0;
+ const tryBroker=()=>{
+  if(typeof mqtt==="undefined"||bi>=BROKERS.length)return;
+  try{client=mqtt.connect(BROKERS[bi],{clientId:"moonlight-"+uid,clean:true,connectTimeout:10000,reconnectPeriod:0,keepalive:30});}catch(e){bi++;tryBroker();return;}
+  client.on("connect",()=>{mqttLive=true;refreshStatus();client.subscribe(base+"/#",{qos:0});announce();});
+  client.on("message",async(topic,payload)=>{const m=await unseal(payload.toString());if(m)handle(m);});
+  client.on("error",()=>{if(!mqttLive){try{client.end(true);}catch(e){}bi++;tryBroker();}else{mqttLive=false;refreshStatus();}});
+  client.on("offline",()=>{mqttLive=false;refreshStatus();});
+ };
+ tryBroker();
+ /* Relay 2: public Nostr relays, ephemeral events (not stored). */
+ try{
+  if(typeof NostrTools!=="undefined"){
+   pool=new NostrTools.SimplePool();secretKey=NostrTools.generateSecretKey();
+   pool.subscribe(RELAYS,{kinds:[23333],"#t":["moonlight-"+roomId],since:Math.floor(joinedAt/1000)-5},{
+    async onevent(ev){nostrLive=true;refreshStatus();const m=await unseal(ev.content);if(m)handle(m);},
+    oneose(){nostrLive=true;refreshStatus();announce();}
+   });
+  }
+ }catch(e){}
+ setInterval(()=>{announce();updatePeople();},15000);
+ setInterval(updatePeople,5000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)announce();});
+ window.addEventListener("pagehide",()=>{try{pub({kind:"bye",uid,ts:Date.now()});}catch(e){}});
+ $("text").focus();
 }
-function announce(){pub("presence",{uid,name:displayName(),country:$("country").value,ts:Date.now()});}
-function updateOnline(){const now=Date.now();for(const[k,v]of peers)if(now-v>70000)peers.delete(k);peers.set(uid,now);const n=peers.size;$("online").textContent=n+(n===1?" here now (just you — share the link!)":" here now");}
-setInterval(()=>{announce();updateOnline();},25000);updateOnline();refreshStatus();
-sys("🌙 Welcome to Moonlight Chat! Say hello to Canada 🇨🇦 and India 🇮🇳. Nothing here is saved — when you leave or refresh, it is gone.");
-$("form").addEventListener("submit",e=>{
+
+$("form").addEventListener("submit",async e=>{
  e.preventDefault();
  const text=$("text").value.trim();
  if(!text&&!pendingPic)return;
  if(!mqttLive&&!nostrLive){sys("⚠️ Not connected yet — wait for the green Live dot, then try again.");return;}
  if(Date.now()-lastSent<600)return;lastSent=Date.now();
- const mid=uid+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);pub("chat",{id:mid,uid,name:displayName(),country:$("country").value,colour:myColour,text:text.slice(0,1000),img:pendingPic||undefined,ts:Date.now()});setTimeout(()=>{if(!seen.has(mid))sys("⚠️ Your message may not have been delivered — check your connection and try again.");},12000);
+ const mid=uid+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+ const obj={kind:"chat",id:mid,uid,name:myName,country:myCountry,colour:myColour,text:text.slice(0,1000),ts:Date.now()};
+ if(pendingPic&&pendingPic.length>30000){
+  const chunks=[];for(let i=0;i<pendingPic.length;i+=24000)chunks.push(pendingPic.slice(i,i+24000));
+  obj.imgParts=chunks.length;
+  await pub(obj);
+  for(let i=0;i<chunks.length;i++){await new Promise(r=>setTimeout(r,160));pub({kind:"imgchunk",id:mid,uid,part:i,total:chunks.length,data:chunks[i],ts:Date.now()});}
+ }else{
+  if(pendingPic)obj.img=pendingPic;
+  await pub(obj);
+ }
+ setTimeout(()=>{if(!seen.has(mid))sys("⚠️ Your message may not have been delivered — check your connection and try again.");},12000);
  $("text").value="";$("text").style.height="auto";clearPic();$("text").focus();
 });
 $("text").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit();}});
 let lastTyping=0;
-$("text").addEventListener("input",()=>{$("text").style.height="auto";$("text").style.height=Math.min($("text").scrollHeight,130)+"px";if(Date.now()-lastTyping>4000){lastTyping=Date.now();pub("typing",{uid,name:displayName(),ts:Date.now()});}});
+$("text").addEventListener("input",()=>{$("text").style.height="auto";$("text").style.height=Math.min($("text").scrollHeight,130)+"px";
+ if(Date.now()-lastTyping>4000){lastTyping=Date.now();pub({kind:"typing",uid,name:myName,ts:Date.now()});}});
 function clearPic(){pendingPic="";$("preview").style.display="none";$("file").value="";}
 $("removePic").onclick=clearPic;
-$("picBtn").onclick=()=> $("file").click();
+$("picBtn").onclick=()=>$("file").click();
 $("file").addEventListener("change",()=>{if($("file").files[0])preparePic($("file").files[0]);});
 document.addEventListener("paste",e=>{const f=[...(e.clipboardData||{}).files||[]].find(f=>f.type.startsWith("image/"));if(f)preparePic(f);});
 document.addEventListener("dragover",e=>e.preventDefault());
@@ -216,14 +382,33 @@ function preparePic(file){
    if(q<0.5)size=640;
   }
   if(out.length>=200000){sys("⚠️ That picture is too detailed to send live — try a smaller one.");return;}
-  pendingPic=out;$("previewImg").src=out;$("preview").style.display="flex";$("text").focus();};
- im.onerror=()=>sys("⚠️ Could not read that picture.");
+  pendingPic=out;$("previewImg").src=out;$("preview").style.display="flex";$("text").focus();
+ };
+ im.onerror=()=>sys("⚠️ That picture could not be opened.");
  im.src=url;
 }
-$("moonPic").onclick=()=>{const c=document.createElement("canvas");c.width=c.height=900;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,0,900);g.addColorStop(0,"#070b1d");g.addColorStop(1,"#1b2a52");x.fillStyle=g;x.fillRect(0,0,900,900);for(let i=0;i<260;i++){x.fillStyle="rgba(255,255,255,"+(0.35+Math.random()*0.65)+")";x.beginPath();x.arc(Math.random()*900,Math.random()*900,Math.random()*2.2+0.4,0,7);x.fill();}const m=x.createRadialGradient(360,330,60,450,450,330);m.addColorStop(0,"#fff8dc");m.addColorStop(0.75,"#f2e3b3");m.addColorStop(1,"#cbb37a");x.fillStyle=m;x.shadowColor="#ffe9a8";x.shadowBlur=90;x.beginPath();x.arc(450,450,320,0,7);x.fill();x.shadowBlur=0;[[350,380,52],[540,300,38],[500,560,64],[330,570,34],[610,470,28],[430,430,24]].forEach(([cx,cy,r])=>{x.fillStyle="rgba(160,135,85,0.35)";x.beginPath();x.arc(cx,cy,r,0,7);x.fill();});x.fillStyle="#fff";x.font="bold 44px system-ui";x.textAlign="center";x.fillText("🌙 Moonlight Chat",450,845);pendingPic=c.toDataURL("image/jpeg",0.85);$("previewImg").src=pendingPic;$("preview").style.display="flex";if(!$("text").value)$("text").value="🌕 A moon for you, from "+$("country").value+"!";$("text").focus();};$("clear").onclick=()=>{$("msgs").innerHTML="";sys("🧹 Your screen is clear. (Other people still see their own screens.)");};
-$("share").onclick=async()=>{const data={title:"Moonlight Chat 🌙",text:"Join Moonlight Chat — Canada 🇨🇦 · India 🇮🇳, instant, no sign-up, no history:",url:location.href};
- try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);sys("🔗 Link copied — send it to a friend in Canada or India!");}}catch(e){}};
-window.addEventListener("beforeunload",()=>{try{if(client)client.end(true);}catch(e){}try{if(pool)pool.close(RELAYS);}catch(e){}});
+$("share").onclick=async()=>{
+ const data={title:"Moonlight Chat",text:"Join my Moonlight Chat private room — I will give you the password separately 🌙",url:location.href.split("#")[0]};
+ try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);sys("🔗 Link copied. Send it, and give the password separately — never in the same message if you can avoid it.");}}
+ catch(e){}
+};
+$("clear").onclick=()=>{$("msgs").innerHTML="";sys("🧹 Your screen is clear. (This only clears your device.)");};
+$("leave").onclick=async()=>{try{await pub({kind:"bye",uid,ts:Date.now()});}catch(e){}location.reload();};
+$("peopleBtn").onclick=()=>$("people").classList.toggle("open");
+$("scroll").addEventListener("click",()=>$("people").classList.remove("open"));
+$("moonPic").onclick=()=>{
+ const c=document.createElement("canvas");c.width=c.height=720;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,"#0b1026");g.addColorStop(1,"#1d2a5e");
+ x.fillStyle=g;x.fillRect(0,0,720,720);
+ for(let i=0;i<160;i++){x.fillStyle="rgba(255,255,255,"+(0.3+Math.random()*0.7)+")";x.beginPath();x.arc(Math.random()*720,Math.random()*720,Math.random()*1.8+0.4,0,7);x.fill();}
+ const mg=x.createRadialGradient(330,320,40,360,360,190);mg.addColorStop(0,"#fff8dc");mg.addColorStop(0.75,"#ffe9a8");mg.addColorStop(1,"#f2c14e");
+ x.fillStyle=mg;x.beginPath();x.arc(360,360,170,0,7);x.fill();
+ x.fillStyle="rgba(190,160,90,.35)";
+ [[300,300,34],[420,400,26],[360,470,20],[450,290,16]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill();});
+ x.fillStyle="#ffe9a8";x.font="700 34px system-ui";x.textAlign="center";x.fillText("🌙 Moonlight Chat",360,640);
+ pendingPic=c.toDataURL("image/jpeg",0.85);
+ $("previewImg").src=pendingPic;$("preview").style.display="flex";$("text").focus();
+};
 </script>
 </body>
 </html>
